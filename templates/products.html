@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <p style="color: blue;">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <nav><strong>Rafays' Store</strong> <div><a href="/">Home</a><a href="/products">Shop</a><a href="/cart">Cart</a><a href="/contact">Contact</a></div></nav>
+    <div class="container">
+        <h2>Products</h2>
+
+        <!-- Added strictly the Search + Category Filter form below -->
+        <form method="GET" action="/products" style="margin-bottom: 20px;">
+            <select name="category">
+                <option value="">All</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothes">Clothes</option>
+                <option value="shoes">Shoes</option>
+            </select>
+            <input type="text" name="search" placeholder="Search..." value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card">
+                <h3>{{ p.name }}</h3>
+                <p>Rs. {{ p.price }}</p>
+                
+                <a href="{{ url_for('product_detail', product_id=p.id) }}" style="display:block; margin-bottom: 10px; color: #3498db;">View Details</a>
+                
+                <form action="/add_to_cart" method="POST">
+                    <input type="hidden" name="product_id" value="{{ p.id }}">
+                    <button type="submit" class="btn">Add to Cart</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

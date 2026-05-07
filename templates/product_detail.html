@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>{{ product.name }} | Details</title>
+</head>
+<body>
+    <nav>
+        <strong>Rafays' Store</strong> 
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h1>{{ product.name }}</h1>
+            <p style="font-size: 1.2rem; color: #7f8c8d;">{{ product.desc }}</p>
+            <h2 style="color: #2c3e50;">Price: Rs. {{ product.price }}</h2>
+            
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+            
+            <p><strong>Availability:</strong> In Stock (Ships to Lahore/Karachi in 2-3 days)</p>
+            
+            <form action="/add_to_cart" method="POST">
+                <input type="hidden" name="product_id" value="{{ product.id }}">
+                <button type="submit" class="btn" style="padding: 15px 30px; font-size: 1rem;">Add to Shopping Cart</button>
+            </form>
+            
+            <br>
+            <a href="/products" style="color: #3498db; text-decoration: none;">← Back to all products</a>
+        </div>
+    </div>
+</body>
+</html>

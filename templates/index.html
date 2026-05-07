@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Rafays' Store - Home</title>
+</head>
+<body>
+    <!-- Flash Messages (Keep this, it's great for feedback!) -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+          <p style="color: blue;">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <nav>
+        <strong>Rafays' Store</strong> 
+        <div>
+            <a href="/">Home</a>
+            <a href="/products">Shop</a>
+            <a href="/cart">Cart</a>
+            <a href="/contact">Contact</a>
+            
+            <!-- NEW: Logic to show Login/Logout/Admin -->
+            {% if session.get('user_id') %}
+                <!-- If logged in, show Logout -->
+                <a href="/logout" style="color: red;">Logout</a>
+                
+                <!-- We pass 'user' from app.py to check if they are admin -->
+                {% if user and user.is_admin == 1 %}
+                    <a href="/admin/products" style="font-weight: bold;">[Admin Dashboard]</a>
+                {% endif %}
+            {% else %}
+                <!-- If not logged in, show Login/Signup -->
+                <a href="/login">Login</a>
+                <a href="/signup">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container" style="text-align: center;">
+        <h1>Welcome to Rafays' Store</h1>
+        <p>Best tech at best prices.</p>
+        <a href="/products" class="btn">Start Shopping</a>
+    </div>
+</body>
+</html>

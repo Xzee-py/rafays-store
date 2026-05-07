@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    <div class="container">
+        <h2>Admin Panel - Messages</h2>
+        {% for m in messages %}
+        <div style="border:1px solid #ddd; padding:10px; margin-bottom:10px; background:white;">
+            <strong>{{ m.name }}</strong> ({{ m.email }}): <p>{{ m.message }}</p>
+        </div>
+        {% endfor %}
+        <a href="/">Back Home</a>
+    </div>
+</body>
+</html>

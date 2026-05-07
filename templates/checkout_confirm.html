@@ -1,0 +1,10 @@
+<div class="container">
+    <h2>Confirm Your Order</h2>
+    <p><strong>Name:</strong> {{ name }}</p>
+    <p><strong>Phone:</strong> {{ phone }}</p>
+    <p><strong>Address:</strong> {{ address }}</p>
+    <h3>Total Amount: Rs. {{ total }}</h3>
+    <form action="/place-order" method="POST">
+        <button type="submit" class="btn" style="background: green;">Place Order</button>
+    </form>
+</div>

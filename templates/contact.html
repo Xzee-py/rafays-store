@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}
+      <p style="color: blue;">{{ msg }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+    <nav><strong>Rafays' Store</strong> <div><a href="/">Home</a><a href="/products">Shop</a><a href="/cart">Cart</a><a href="/contact">Contact</a></div></nav>
+    <div class="container">
+        <h2>Contact Us</h2>
+        <form method="POST">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Message"></textarea>
+            <button type="submit" class="btn">Send</button>
+        </form>
+    </div>
+</body>
+</html>

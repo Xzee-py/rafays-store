@@ -1,0 +1,136 @@
+/* --- RAFAY'S STORE: DIAGONAL MATTE EDITION --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+:root {
+    --bg-silver: #d1d5db;       /* Dull matte silver */
+    --card-mist: #f3f4f6;       /* Soft off-white mist */
+    --primary-pink: #fdbef7;    /* fiveons Pink */
+    --accent-blue: #7ccad6;     /* fiveons Blue */
+    --text-steel: #374151;      /* Deep charcoal steel */
+    --border-gray: #9ca3af;     /* Defined matte border */
+}
+
+body {
+    background-color: var(--bg-silver);
+    
+    /* THE INTERESTING BIT: Thick Diagonal Stripes */
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 100px,
+        rgba(253, 190, 247, 0.1) 100px, /* Subtle Pink Stripe */
+        rgba(253, 190, 247, 0.1) 200px,
+        transparent 200px,
+        transparent 300px,
+        rgba(124, 202, 214, 0.1) 300px, /* Subtle Blue Stripe */
+        rgba(124, 202, 214, 0.1) 400px
+    );
+    
+    color: var(--text-steel);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    background: var(--card-mist);
+    padding: 1.2rem 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--primary-pink);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+nav strong {
+    color: var(--text-steel);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+nav a {
+    color: var(--text-steel);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--accent-blue);
+}
+
+/* --- THE CONTAINER --- */
+.container {
+    background: var(--card-mist);
+    max-width: 720px;
+    margin: 50px auto;
+    padding: 40px;
+    border-radius: 8px;
+    border: 2px solid var(--border-gray);
+    /* Subtle lift without the glow */
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.1); 
+}
+
+h1, h2 {
+    color: var(--text-steel);
+    margin-bottom: 2rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- BUTTONS --- */
+.btn {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: #fff !important;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--primary-pink);
+    color: var(--text-steel) !important;
+    transform: scale(1.03);
+}
+
+/* --- ITEM CARDS --- */
+div[style*="background: #1a1a1a"] {
+    background: #e5e7eb !important; 
+    border: 1px solid var(--border-gray) !important;
+    border-radius: 6px !important;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+div[style*="background: #1a1a1a"]:hover {
+    background: #ffffff !important;
+    border-color: var(--accent-blue) !important;
+}
+
+/* --- INPUTS --- */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 2px solid var(--border-gray);
+    background: #f9fafb;
+    border-radius: 4px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}

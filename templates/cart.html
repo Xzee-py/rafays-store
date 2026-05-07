@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}{% for msg in messages %}<p>{{ msg }}</p>{% endfor %}{% endif %}
+    {% endwith %}
+    <nav><strong>Rafays' Store</strong> <div><a href="/">Home</a><a href="/products">Shop</a><a href="/cart">Cart</a><a href="/contact">Contact</a></div></nav>
+    <div class="container">
+        <h2>Your Cart</h2>
+        {% for row in items %}
+        <div>
+            <p>{{ row.product.name }} - PKR {{ row.product.price }}</p>
+            <p>Qty: {{ row.qty }} | Subtotal: PKR {{ row.subtotal }}</p>
+            <form action="/cart/increase" method="POST">
+                <input type="hidden" name="product_id" value="{{ row.product.id }}">
+                <button type="submit">+</button>
+            </form>
+            <form action="/cart/decrease" method="POST">
+                <input type="hidden" name="product_id" value="{{ row.product.id }}">
+                <button type="submit">-</button>
+            </form>
+            <form action="/cart/remove-item" method="POST">
+                <input type="hidden" name="product_id" value="{{ row.product.id }}">
+                <button type="submit">Remove</button>
+            </form>
+        </div>
+        <hr>
+        {% endfor %}
+        <h3>Total: PKR {{ total }}</h3>
+        <a href="/checkout">Proceed to Checkout</a>
+        <form action="/clear" method="POST"><button type="submit">Clear Cart</button></form>
+    </div>
+</body>
+</html>
