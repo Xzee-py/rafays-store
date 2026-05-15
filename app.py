@@ -271,10 +271,53 @@ def admin_product_delete(pid):
     return redirect(url_for("admin_products"))
 
 
+# --- DATABASE INITIALIZATION FUNCTION ---
+def init_db():
+    conn = get_db_connection()
+    
+    # 1. Creates tables safely
+    conn.execute('''CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT,
+        email TEXT UNIQUE,
+        password_hash TEXT,
+        is_admin INTEGER DEFAULT 0,
+        created_at TEXT
+    )''')
+    
+    conn.execute('''CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        price REAL NOT NULL,
+        desc TEXT,
+        image TEXT
+    )''')
+    
+    # 2. AUTOMATICALLY INJECT YOUR ORIGINAL PRODUCTS
+    cur = conn.cursor()
+    cur.execute('SELECT COUNT(*) FROM products')
+    if cur.fetchone()[0] == 0:
+        conn.executemany(
+            'INSERT INTO products (name, price, desc, image) VALUES (?, ?, ?, ?)',
+            [
+                ('Keyboard', 50.00, 'Mechanical gaming keyboard.', 'keyboard.png'), 
+                ('Mouse', 30.00, 'High-precision optical gaming mouse.', 'mouse.png'), 
+                ('Headphones', 60.00, 'Studio quality over-ear headphones.', 'headphones.png'),
+                ('Headset', 75.00, 'Gaming headset with a built-in noise-canceling mic.', 'headset.png')
+            ]
+        )
+    
+    conn.commit()
+    conn.close()
+
+
 @app.route('/contact')
 def contact():
     return render_template('contact.html')
 
 if __name__ == '__main__':
+    # Initialize the database layout smoothly
+    init_db()
+    
     # host='0.0.0.0' tells Render to let the internet in
     app.run(host='0.0.0.0', port=5000, debug=False)
